@@ -109,7 +109,7 @@ label{display:grid;gap:2px;font-weight:700}label input{font-weight:400}
 <div id="party" hidden aria-hidden="true"></div>
 
 <style>
-dialog{width:min(100% - 24px,420px);max-height:calc(100dvh - 24px);padding:14px 18px 20px;border:0;border-radius:16px;background:var(--paper);color:var(--ink);overflow:auto}
+dialog{width:min(100% - 24px,420px);max-height:calc(100dvh - 24px);padding:14px 18px 20px;border:0;border-radius:16px;background:var(--paper);color:var(--ink);overflow:hidden auto}
 dialog::backdrop{background:#2b2733aa}
 .pane{display:grid;gap:14px}
 #pad{position:relative;width:min(74vw,290px,40vh);margin:auto;container-type:inline-size}
@@ -317,7 +317,7 @@ const finish=()=>{const g=S.g[cur],i=cur;if(g.d)return;g.d=today();save();try{na
 const drawCard=()=>{const g=S.g[cur];$('#pw').textContent=g.t;drawPad();const can=g.t&&!g.d;$('#press').hidden=$('#hint').hidden=!can;br.style.display=can?'':'none';$('#doneP').hidden=$('#undo').hidden=!g.d;$('#when').textContent=g.d?g.d.replaceAll('-','.'):'';
   $('#tip').setAttribute('fill',TH[S.th].c[g.c]);$('#pans').innerHTML=TH[S.th].c.map((c,i)=>`<button data-c="${i}" style="background:${c}" aria-label="${esc(t('theme'))} ${i+1}" aria-pressed="${i==g.c}"></button>`).join('')};
 const edit=on=>{$('#editP').hidden=!on;$('#editB').hidden=on};
-$('#grid').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;if(b.dataset.i==MID){const g=S.g[MID];g.c=(g.c+1)%8;g.k=rnd();save();drawGrid();$(`#grid [data-i="${MID}"]`).focus({preventScroll:true});return}cur=+b.dataset.i;const g=S.g[cur];before=won().length;fresh();if(!g.d)g.k=rnd();$('#memo').value=g.m;$('#date').value=g.d;$('#goal').value=g.t;drawCard();edit(!g.t);$('#card').showModal();$('#card').scrollTop=0;brushAt(PW*.84,PH*.3,18)};
+$('#grid').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;if(b.dataset.i==MID){const g=S.g[MID];g.c=(g.c+1)%8;g.k=rnd();save();drawGrid();$(`#grid [data-i="${MID}"]`).focus({preventScroll:true});return}cur=+b.dataset.i;const g=S.g[cur];before=won().length;fresh();if(!g.d)g.k=rnd();$('#memo').value=g.m;$('#date').value=g.d;$('#goal').value=g.t;drawCard();edit(!g.t);$('#card').showModal();$('#card').scrollTop=0;brushAt(PW*.95,PH*.95,7)};
 const pos=e=>{const r=pc.getBoundingClientRect();return[(e.clientX-r.left)/r.width*PW,(e.clientY-r.top)/r.height*PH]};
 let down;pc.onpointerdown=e=>{if(auto||S.g[cur].d||!S.g[cur].t)return;down=1;try{pc.setPointerCapture(e.pointerId)}catch{}last=null;stroke(...pos(e))};
 pc.onpointermove=e=>{if(!down||S.g[cur].d)return;stroke(...pos(e))};
@@ -328,7 +328,7 @@ $('#editB').onclick=()=>{edit(true);$('#goal').focus()};
 $('#goal').oninput=e=>{const v=e.target.value;S.g[cur].t=v.trim()?v:'';save();drawCard()};
 $('#memo').oninput=e=>{S.g[cur].m=e.target.value;save()};
 $('#date').onchange=e=>{if(e.target.value){S.g[cur].d=e.target.value;save();drawCard()}else e.target.value=S.g[cur].d};
-$('#undo').onclick=()=>{S.g[cur].d='';S.g[cur].k=rnd();fresh();save();before=won().length;drawCard();brushAt(PW*.84,PH*.3,18)};
+$('#undo').onclick=()=>{S.g[cur].d='';S.g[cur].k=rnd();fresh();save();before=won().length;drawCard();brushAt(PW*.95,PH*.95,7)};
 $('#card').onclose=()=>{down=0;save();drawGrid();const n=won().length;if(got()==24&&before<12)party('24 / 24');else if(n>before)party('Bingo!');before=n;$(`#grid [data-i="${cur}"]`)?.focus({preventScroll:true})};
 
 /* ---------- 9:16 story image ---------- */

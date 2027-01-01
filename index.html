@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>2027 bingo card</title>
+<meta name="claude:search" content="A New Year bingo card that looks like a grid of watercolor swatches on paper. People write 24 goals around a 2027 centre square for 2027, choose a paint set, and brush color over a square with a finger when they reach that goal. It circles bingo lines, switches between Korean and English, and makes a 9:16 story image.">
+<meta name="description" content="올해의 목표 24개를 적고, 이룰 때마다 물감으로 칠하는 새해 빙고. A New Year bingo card you paint in.">
+<meta property="og:title" content="2027 bingo card">
+<meta property="og:description" content="올해의 목표 24개를 적고, 이룰 때마다 물감으로 칠해요. 가입 없이 바로 시작해요.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbfaf6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='3' fill='%23ea8f98'/%3E%3Crect x='17' y='2' width='13' height='13' rx='3' fill='%23f3b964'/%3E%3Crect x='2' y='17' width='13' height='13' rx='3' fill='%238fcabf'/%3E%3Crect x='17' y='17' width='13' height='13' rx='3' fill='%23c193da'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+:root{--ink:#2b2733;--paper:#fbfaf6;--line:#2b273333}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;color-scheme:light;background:var(--paper);color:var(--ink);font:400 16px/1.6 'Gowun Batang','AppleMyungjo','Noto Serif KR',Georgia,serif;overflow-x:clip;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+h1{font-size:40px;line-height:1.1;font-weight:700;margin:0;letter-spacing:-.02em}
+h2{font-size:23px;line-height:1.3;margin:0}
+p{margin:0}
+main{width:min(100%,600px);margin:auto;padding:14px 16px 32px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+input{width:100%;min-height:48px;padding:0 2px;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:none;font-size:17px}
+input::placeholder{color:#2b273388}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+input:focus-visible{outline:0;border-bottom-width:3px}
+.btn{display:grid;place-items:center;min-height:52px;padding:0 16px;border:1.5px solid var(--ink);border-radius:10px 13px 9px 14px;background:none;font-weight:700;color:inherit;text-decoration:none}
+.go{background:var(--ink);color:#fff}
+.txt{min-height:44px;padding:0 4px;border:0;background:none;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.top{display:flex;justify-content:space-between;align-items:center}
+label{display:grid;gap:2px;font-weight:700}label input{font-weight:400}
+.themes{display:flex;gap:10px;justify-content:space-between;margin-top:8px}
+.themes button{width:54px;height:54px;padding:0;border:0;border-radius:12px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;opacity:.75}
+.themes [aria-pressed=true]{opacity:1;box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#start{padding-top:0}
+#hero{display:block;width:100vw;max-width:none;margin-left:calc(50% - 50vw);height:min(40vh,380px)}
+#start .top{position:absolute;right:16px;top:8px}
+#start .lang{background:var(--paper);padding:0 12px;border-radius:10px}
+#start h1{font-size:clamp(40px,12vw,58px);margin-top:14px}
+#start form{display:grid;gap:18px;margin-top:10px}
+</style>
+<main id="start" hidden>
+  <canvas id="hero" aria-hidden="true"></canvas>
+  <div class="top"><button class="txt lang" type="button"></button></div>
+  <h1>2027 bingo card</h1>
+  <form id="f">
+    <p data-t="intro"></p>
+    <label><span data-t="name"></span><input id="name" maxlength="16" autocomplete="off"></label>
+    <div><b data-t="theme"></b><div class="themes"></div></div>
+    <button class="btn go" data-t="next"></button>
+    <button class="txt" type="button" id="load" data-t="haveBackup"></button>
+  </form>
+</main>
+
+<style>
+#goals ol{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px}
+#goals li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center}
+#goals li img{width:40px;height:40px}
+#goals footer{position:sticky;bottom:0;padding:10px 0;background:var(--paper);display:grid}
+#goals .row{margin-top:14px}
+</style>
+<main id="goals" hidden>
+  <div class="top"><button class="txt" id="back" data-t="back"></button><button class="txt lang"></button></div>
+  <h2 data-t="goalsTitle"></h2>
+  <p data-t="goalsHelp" style="margin-top:6px"></p>
+  <div class="row"><button class="btn" id="fill" data-t="fill"></button><button class="btn" id="mix" data-t="mix"></button></div>
+  <ol></ol>
+  <footer><button class="btn go" id="make"></button></footer>
+</main>
+
+<style>
+#board{padding-inline:8px}
+#board header{text-align:center;margin:14px 0 10px}
+#board h1{font-size:clamp(34px,9.6vw,52px)}
+#stat{margin-top:6px}
+#sheet{position:relative}
+#sheet canvas{display:block;width:100%}
+#grid{position:absolute;inset:0;padding:3%;display:grid;grid-template:repeat(5,minmax(0,1fr))/repeat(5,minmax(0,1fr))}
+#grid button{display:grid;place-items:center;padding:9%;border:0;background:none;container-type:inline-size;border-radius:12px}
+.w{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;overflow-wrap:anywhere;text-align:center;font-weight:700;letter-spacing:-.03em;line-height:1.28;font-size:clamp(11.5px,20cqw,19px)}
+.w.mid{font-size:37cqw;line-height:1.1}
+.w.no{opacity:.4;font-size:22px}
+#board .row{margin:14px 8px 0}
+#inapp{margin:8px 8px 0;padding:10px 14px;border:1.5px solid var(--ink);border-radius:10px;font-size:14px}
+.note{font-size:13.5px;text-align:center;margin-top:12px}
+#party{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;overflow:hidden;z-index:9}
+#party b{padding:0 .25em;background:var(--paper);border-radius:.2em;font-size:clamp(64px,20vw,130px);letter-spacing:-.03em;position:relative;animation:pop 2.8s both}
+#party img{position:absolute;translate:-50% -50%;animation:splash 2.8s both}
+@keyframes pop{0%,8%{opacity:0;transform:scale(.8)}20%,82%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes splash{0%{transform:scale(0)}18%{transform:scale(1.08)}26%,80%{transform:none;opacity:1}100%{opacity:0}}
+</style>
+<main id="board" hidden>
+  <p id="inapp" hidden><span data-t="inapp"></span><br><button class="txt" id="inappCopy" data-t="copyLink"></button></p>
+  <header><h1>2027 bingo card</h1><p id="stat"></p></header>
+  <div id="sheet"><canvas id="cv" aria-hidden="true"></canvas><div id="grid"></div></div>
+  <div class="row"><button class="btn go" id="story" data-t="story"></button><button class="btn" id="menuB" data-t="menu"></button></div>
+  <p class="note" data-t="local"></p>
+</main>
+<div id="party" hidden aria-hidden="true"></div>
+
+<style>
+dialog{width:min(100% - 24px,420px);max-height:calc(100dvh - 24px);padding:14px 18px 20px;border:0;border-radius:16px;background:var(--paper);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#2b2733aa}
+.pane{display:grid;gap:14px}
+#pad{position:relative;width:min(74vw,290px,40vh);margin:auto;container-type:inline-size}
+#pad canvas{display:block;width:100%;touch-action:none;cursor:none}
+#pad .w{position:absolute;inset:14%;display:grid;place-items:center;font-size:clamp(20px,10cqw,30px);pointer-events:none}
+#brush{position:absolute;left:0;top:0;width:25%;pointer-events:none;transform-origin:50% 100%;overflow:visible}
+#pans{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+#pans button{aspect-ratio:3/4;max-height:52px;width:100%;padding:0;border:0;border-radius:7px;box-shadow:inset 0 0 0 3px #fff9,inset 0 5px 7px #0002}
+#pans [aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+#shot{display:block;width:min(100%,46vh*9/16,260px);margin:auto;border:1px solid var(--line)}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:24px;height:24px;min-height:0;accent-color:var(--ink)}
+dialog hr{width:100%;border:0;border-top:1px solid var(--line);margin:2px 0}
+dialog .note{margin:0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:90vw;padding:10px 18px;background:var(--ink);color:#fff;border-radius:10px;border:0;margin:0;inset-block-start:auto}
+</style>
+<dialog id="card" aria-label="Goal"><div class="pane">
+  <div class="top"><span id="when"></span><button class="txt" data-x data-t="toBoard"></button></div>
+  <div id="pad"><canvas id="pc" width="580" height="626"></canvas><span class="w" id="pw"></span>
+    <svg id="brush" viewBox="0 0 60 230"><path d="M22 0q8-8 16 0l4 118H18z" fill="#9aa65a"/><path d="M30-5q5 0 8 5l4 118H31z" fill="#7d8946"/><path d="M17 116h26l6 54H11z" fill="#c9ced6"/><path d="M32 116h11l6 54H34z" fill="#9aa1ad"/><path d="M12 128h36M11 158h38" stroke="#868d99" stroke-width="2"/><path d="M11 170h38l3 46q-22 8-44 0z" fill="#3b2f33"/><path id="tip" d="M9 198l42 0 1 18q-22 8-44 0z"/></svg>
+  </div>
+  <p id="hint" data-t="hint" style="text-align:center"></p>
+  <div id="pans"></div>
+  <button class="btn" id="press" data-t="press"></button>
+  <div class="pane" id="doneP">
+    <label><span data-t="memo"></span><input id="memo" maxlength="60" autocomplete="off"></label>
+    <label><span data-t="date"></span><input id="date" type="date"></label>
+  </div>
+  <div class="row"><button class="txt" id="editB" data-t="edit"></button><button class="txt" id="undo" data-t="undo"></button></div>
+  <label id="editP" hidden><span data-t="goal"></span><input id="goal" maxlength="40" autocomplete="off"></label>
+</div></dialog>
+<dialog id="shotD" aria-label="Story image"><div class="pane">
+  <div class="top"><h2 data-t="story"></h2><button class="txt" data-x data-t="close"></button></div>
+  <img id="shot" alt="">
+  <label class="chk"><input type="checkbox" id="hide"><span data-t="hide"></span></label>
+  <div class="row"><button class="btn go" id="share" data-t="share"></button><a class="btn" id="dl" download="2027-bingo-card.png" data-t="download"></a></div>
+  <p class="note" data-t="hold"></p>
+</div></dialog>
+
+<dialog id="menu" aria-label="Menu"><div class="pane">
+  <div class="top"><h2 data-t="menu"></h2><button class="txt" data-x data-t="close"></button></div>
+  <label><span data-t="name"></span><input id="name2" maxlength="16" autocomplete="off"></label>
+  <div><b data-t="theme"></b><div class="themes"></div></div>
+  <div class="row"><button class="btn lang"></button></div>
+  <button class="btn" id="all" data-t="editAll"></button>
+  <hr>
+  <p data-t="backupHelp" style="font-size:14px"></p>
+  <div class="row"><button class="btn" id="bk" data-t="copyLink"></button><button class="btn" id="ld" data-t="loadB"></button></div>
+  <hr>
+  <button class="txt" id="reset" data-t="reset"></button>
+</div></dialog>
+
+<dialog id="imp" aria-label="Backup"><form class="pane" id="impF">
+  <div class="top"><h2 data-t="loadB"></h2><button type="button" class="txt" data-x data-t="close"></button></div>
+  <label><span data-t="paste"></span><input id="code" autocomplete="off"></label>
+  <p id="impMsg" role="status"></p>
+  <button class="btn go" data-t="replace"></button>
+</form></dialog>
+<div id="toast" popover="manual" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* ---------- words ---------- */
+const T={
+ko:{lang:'English',intro:'올해 하고 싶은 24가지를 적고, 이룰 때마다 물감으로 칠해요.',name:'이름',theme:'물감',next:'목표 적으러 가기',haveBackup:'백업 링크가 있어요',back:'뒤로',
+goalsTitle:'올해 칠할 24칸',goalsHelp:'다 못 채워도 괜찮아요. 빈칸은 나중에 적을 수 있어요.',fill:'빈칸 추천으로 채우기',mix:'순서 섞기',make:n=>`빙고판 만들기 (${n}/24)`,
+stat:(n,d,b)=>`${n?n+'의 빙고, ':''}${d}/24칸 칠함, ${b}줄 완성`,story:'스토리 이미지',menu:'설정',local:'입력한 내용은 이 기기의 브라우저에만 저장돼요.',
+inapp:'지금 앱 안의 브라우저로 열려 있어요. 여기서 만든 빙고판은 Safari나 Chrome에서 보이지 않으니, 링크를 복사해 그쪽에서 열어 주세요.',copyLink:'백업 링크 복사',
+toBoard:'빙고판으로',hint:'이뤘다면 손가락으로 쓱쓱 칠해 보세요',press:'알아서 칠해 줘',memo:'그날의 한 줄',date:'이룬 날',edit:'목표 고치기',goal:'목표',undo:'물감 지우기',close:'닫기',
+hide:'목표 글자 가리기',share:'공유하기',download:'이미지 저장',hold:'버튼이 안 되면 이미지를 길게 눌러 저장하세요.',editAll:'목표 한꺼번에 고치기',
+backupHelp:'브라우저 기록을 지우거나 오래 방문하지 않으면 빙고판이 사라질 수 있어요. 백업 링크를 메모장에 붙여 두세요. 링크를 가진 사람은 목표와 한 줄 기록을 볼 수 있어요.',loadB:'백업 불러오기',paste:'백업 링크 붙여넣기',replace:'이 백업으로 바꾸기',bad:'백업 링크를 읽지 못했어요. 전체를 복사했는지 확인해 주세요.',found:(n,d)=>`${n||'이름 없음'}, 칠한 칸 ${d}개. 바꾸면 이 기기의 빙고판은 사라져요.`,
+reset:'처음부터 다시 만들기',resetSure:'한 번 더 누르면 모두 지워져요',copied:'백업 링크를 복사했어요',noCopy:'복사하지 못했어요. Safari나 Chrome에서 다시 해 주세요.',noSave:'이 브라우저는 저장을 막고 있어요. 백업 링크를 꼭 복사해 두세요.',empty:'비어 있음',done:'완료',ex:'예: '},
+en:{lang:'한국어',intro:'Write 24 things you want to do this year, then paint each one in when you’ve done it.',name:'Name',theme:'Paint set',next:'Write my goals',haveBackup:'I have a backup link',back:'Back',
+goalsTitle:'24 squares to paint this year',goalsHelp:'Leave some blank if you like and fill them in later.',fill:'Fill blanks with ideas',mix:'Shuffle',make:n=>`Make my board (${n}/24)`,
+stat:(n,d,b)=>`${n?n+', ':''}${d} of 24 painted, ${b} bingo${b==1?'':'s'}`,story:'Story image',menu:'Settings',local:'What you write is saved only in this browser on this device.',
+inapp:'This is open inside another app’s browser. A board made here won’t show up in Safari or Chrome, so copy the link and open it there.',copyLink:'Copy backup link',
+toBoard:'Back to board',hint:'Done it? Paint it in with your finger',press:'Paint it for me',memo:'One line to remember it',date:'Date achieved',edit:'Edit goal',goal:'Goal',undo:'Wash off paint',close:'Close',
+hide:'Hide my goals',share:'Share',download:'Save image',hold:'If the buttons don’t work, press and hold the image to save it.',editAll:'Edit all goals',
+backupHelp:'Your board can disappear if you clear browsing data or stay away for a long time. Keep a backup link in your notes. Anyone with the link can read your goals and memories.',loadB:'Load a backup',paste:'Paste your backup link',replace:'Replace with this backup',bad:'That backup link could not be read. Check that you copied all of it.',found:(n,d)=>`${n||'No name'}, ${d} painted. This replaces the board on this device.`,
+reset:'Start over',resetSure:'Press again to erase everything',copied:'Backup link copied',noCopy:'Could not copy. Try again in Safari or Chrome.',noSave:'This browser is blocking storage. Be sure to copy a backup link.',empty:'Empty',done:'achieved',ex:'e.g. '}};
+
+const IDEAS={ko:['새해 해돋이 보기','책 12권 읽기','5km 쉬지 않고 달리기','혼자 여행 가기','새로운 요리 10개','식물 하나 키우기','전시회 다녀오기','비상금 모으기','외국어로 대화하기','필름 사진 한 롤','손편지 보내기','물 자주 마시기','나에게 선물하기','산 정상 오르기','바다에서 배 타기','악기로 한 곡 연주','목도리 완성하기','한 달 일찍 자기','자전거로 한강 가기','콘서트 가기','친구와 피크닉','단골 카페 만들기','인생 영화 찾기','캠핑에서 별 보기','한 해 회고 쓰기'],
+en:['Watch a sunrise','Read 12 books','Run 5K nonstop','Take a solo trip','Cook 10 new dishes','Grow a plant','Visit a gallery','Save a rainy day fund','Chat in a new language','Shoot a roll of film','Mail a letter','Drink more water','Buy myself a gift','Reach a summit','Go sailing','Learn one song','Knit a scarf','Sleep early for a month','Ride by the river','Go to a concert','Picnic with friends','Find my café','Find a favorite film','Camp under stars','Write a year review']};
+
+/* ---------- paint sets, eight pans each ---------- */
+const INK='#2b2733',PAPER='#fbfaf6';
+const TH=[
+{n:'Sorbet',c:['#e8707c','#f0a23a','#eccf3c','#a5bf3d','#6fbfb1','#7d93d6','#b06fd0','#e383ba']},
+{n:'Sea',c:['#3f8fbd','#63bcd2','#84cfc0','#3fa398','#7ba1dc','#a9c6e6','#e2c47c','#f0a083']},
+{n:'Forest',c:['#7aa64e','#adc457','#dcc852','#549c82','#93c49a','#d0905a','#e6b283','#86aead']},
+{n:'Sunset',c:['#e8695a','#f2914f','#f6b754','#f0d267','#e88aa2','#c9709f','#9580c8','#f0a695']},
+{n:'Berry',c:['#bb5592','#dc7aa6','#eda0ba','#9169c0','#b397e0','#7686d0','#e5777f','#f0bba0']}];
+
+/* ---------- saved card ---------- */
+const KEYS='postcards2027';
+const rnd=()=>Math.random()*1e6|0;
+/* Random colours, never the same as the square above or to the left */
+const mixColours=s=>{for(let i=0;i<25;i++){const no=[i%5?s.g[i-1].c:-1,i>4?s.g[i-5].c:-1,i>4&&i%5?s.g[i-6].c:-1,i>4&&i%5<4?s.g[i-4].c:-1],ok=[0,1,2,3,4,5,6,7].filter(c=>!no.includes(c));s.g[i].c=ok[Math.random()*ok.length|0]}};
+/* The middle square is always 2027, already painted, and counts toward bingo. A goal saved there earlier moves to an empty square. */
+const MID=12;
+const centre=s=>{const q=s.g[MID];if(q.t&&q.t!='2027'){const e=s.g.find((g,i)=>i!=MID&&!g.t);if(e)Object.assign(e,{t:q.t,d:q.d,m:q.m})}Object.assign(q,{t:'2027',d:'2027-01-01',m:''});return s};
+const blank=()=>{const s={v:2,name:'',lang:/^ko/i.test(navigator.language)?'ko':'en',th:0,step:'start',g:[...Array(25)].map(()=>({t:'',d:'',m:'',c:0,k:rnd()}))};mixColours(s);return centre(s)};
+const clean=o=>{const s=blank();if(!o||!Array.isArray(o.g)||o.g.length!=25)return null;
+  s.name=String(o.name||'').slice(0,16);s.lang=o.lang=='en'?'en':'ko';s.th=TH[o.th]?+o.th:0;s.step=['start','goals','board'].includes(o.step)?o.step:'board';
+  s.g=o.g.map((q,i)=>({t:String(q?.t||'').slice(0,40),d:/^\d{4}-\d\d-\d\d$/.test(q?.d)?q.d:'',m:String(q?.m||'').slice(0,60),c:Number.isInteger(q?.c)&&q.c>=0&&q.c<8?q.c:s.g[i].c,k:Number.isInteger(q?.k)?q.k:s.g[i].k}));return centre(s)};
+let S;try{S=clean(JSON.parse(localStorage.getItem(KEYS)))}catch{}S??=blank();
+let warned;const save=()=>{try{localStorage.setItem(KEYS,JSON.stringify(S))}catch{if(!warned){warned=1;toast(t('noSave'))}}};
+const t=k=>T[S.lang][k];
+const pack=()=>{const b=new TextEncoder().encode(JSON.stringify({...S,step:'board'}));let s='';for(const q of b)s+=String.fromCharCode(q);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unpack=s=>{try{s=s.trim().split('#b=').pop().replace(/-/g,'+').replace(/_/g,'/');return clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),q=>q.charCodeAt(0)))))}catch{return null}};
+let tt;const toast=m=>{const e=$('#toast');e.textContent=m;try{e.hidePopover();e.showPopover()}catch{}clearTimeout(tt);tt=setTimeout(()=>{try{e.hidePopover()}catch{}},3200)};
+
+
+/* ---------- watercolour: every wash is worked out pixel by pixel from its own seed ---------- */
+const hash=(x,y,s)=>{let h=Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(s,982451653)|0;h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
+const noise=(x,y,s)=>{const a=Math.floor(x),b=Math.floor(y);let u=x-a,v=y-b;u=u*u*(3-2*u);v=v*v*(3-2*v);const p=hash(a,b,s),q=hash(a+1,b,s),r=hash(a,b+1,s),t=hash(a+1,b+1,s);return p+(q-p)*u+(r-p)*v+(p-q-r+t)*u*v};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+const cache=new Map;
+const wash=(w,h,seed,col,near,full,round)=>{const id=[w,h,seed,col,near,full,round].join();if(cache.has(id))return cache.get(id);
+  const v=document.createElement('canvas');v.width=w;v.height=h;const x=v.getContext('2d'),im=x.createImageData(w,h),D=im.data,A=rgb(col),B=rgb(near);
+  const m=w*.055,rad=round?Math.min(w,h)/2-m:w*.1,bw=w/2-m-rad,bh=h/2-m-rad,lean=(hash(1,2,seed)-.5)*.09,l2=(hash(3,4,seed)-.5)*.07,bx=w*(.2+.6*hash(5,1,seed)),by=h*(.2+.6*hash(6,1,seed)),br=w*(.16+.14*hash(7,1,seed));
+  for(let j=0,o=0;j<h;j++)for(let i=0;i<w;i++,o+=4){
+    const X=i/w,Y=j/w,cx=i-w/2+(j-h/2)*lean,cy=j-h/2+(i-w/2)*l2,qx=Math.abs(cx)-bw,qy=Math.abs(cy)-bh;
+    let d=Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0)-rad;
+    if(d>w*.09)continue;
+    d+=(noise(X*4.5,Y*4.5,seed)-.5)*w*.095+(noise(X*17,Y*17,seed+1)-.5)*w*.03+(noise(X*60,Y*60,seed+2)-.5)*w*.01;
+    const e=Math.min(1,Math.max(0,.5-d*.7));if(!e)continue;
+    const low=noise(X*2.6,Y*2.6,seed+3),mid=noise(X*8,Y*8,seed+4),st=noise(X*2,Y*15,seed+5),gr=hash(i,j,seed),pg=noise(i*.45,j*.45,seed+6);
+    const ring=Math.exp(-(((d+w*.016)/(w*.014))**2))*(.18+.22*mid);
+    const bd=Math.hypot(i-bx,j-by)+(mid-.5)*w*.16-br,bloom=Math.exp(-((bd/(w*.02))**2))*.13-(bd<0?.1:0);
+    let a=.53+(low-.5)*.42+(st-.5)*.2+(mid-.5)*.12+(pg-.5)*.1+(gr-.5)*.05+ring+bloom;
+    a=Math.min(.97,Math.max(.12,a))*e*(full?1:.3);
+    const k=Math.min(1,Math.max(0,(noise(X*1.9+9,Y*1.9,seed+7)-.45)*2))*.5,dk=1-ring*.35;
+    for(let c=0;c<3;c++)D[o+c]=(A[c]+(B[c]-A[c])*k)*dk;D[o+3]=a*255}
+  x.putImageData(im,0,0);if(cache.size>260)cache.clear();cache.set(id,v);return v};
+const near=c=>TH[S.th].c[(c+1)%8];
+const sq=(g,full,w=230,h=248,k=g.k)=>wash(w,h,k,TH[S.th].c[g.c],near(g.c),full);
+
+/* ---------- bingo ---------- */
+const LINES=[0,1,2,3,4].flatMap(i=>[[0,1,2,3,4].map(j=>i*5+j),[0,1,2,3,4].map(j=>j*5+i)]).concat([[0,6,12,18,24],[4,8,12,16,20]]);
+const won=()=>LINES.filter(q=>q.every(i=>S.g[i].d));
+const got=()=>S.g.filter((q,i)=>q.d&&i!=MID).length;
+/* A finished line gets a pencil loop drawn round it by hand */
+const loop=(x,a,b,rx,lw,seed)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1])/2,an=Math.atan2(b[1]-a[1],b[0]-a[0]);x.save();x.translate((a[0]+b[0])/2,(a[1]+b[1])/2);x.rotate(an);x.strokeStyle=INK;x.lineWidth=lw;x.lineCap='round';x.lineJoin='round';x.beginPath();
+  for(let n=0;n<=124;n++){const q=n/120*Math.PI*2-2.2,C=Math.cos(q),s=Math.sin(q),wob=1+(noise(n*.06,1,seed)-.5)*.14,px=(L+rx*.98)*Math.sign(C)*Math.abs(C)**.42,py=rx*Math.sign(s)*Math.abs(s)**.6*wob+(n>116?(n-116)*rx*.008:0);n?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.restore()};
+const paintBoard=(x,X,Y,cw,ch,show)=>{x.globalCompositeOperation='multiply';S.g.forEach((g,i)=>{const p=show?Math.min(1,Math.max(0,show*6-i*.2)):1;if(!p)return;x.globalAlpha=p;const c=i%5,r=i/5|0;x.drawImage(sq(g,!!g.d),X+c*cw-cw*.03,Y+r*ch-ch*.03,cw*1.06,ch*1.06)});
+  x.globalAlpha=1;x.globalCompositeOperation='source-over';if(!show)won().forEach(q=>{const at=i=>[X+(i%5+.5)*cw,Y+((i/5|0)+.5)*ch];loop(x,at(q[0]),at(q[4]),cw*.5,cw*.02,q[0]*7+q[4])})};
+const party=word=>{const e=$('#party');e.innerHTML=[...Array(11)].map((_,i)=>{const c=i%8,z=80+Math.random()*70,q=i/11*6.283;return`<img alt="" src="${wash(200,200,rnd()%40,TH[S.th].c[c],near(c),true,true).toDataURL()}" style="width:${z}px;left:${50+Math.cos(q)*(34+Math.random()*12)}%;top:${50+Math.sin(q)*(17+Math.random()*12)}%;animation-delay:${Math.random()*.35}s">`}).join('')+`<b>${word}</b>`;e.hidden=false;setTimeout(()=>{e.hidden=true;e.innerHTML=''},3200)};
+
+/* ---------- screens ---------- */
+const show=s=>{S.step=s;save();for(const q of['start','goals','board'])$('#'+q).hidden=q!=s;draw();scrollTo(0,0)};
+const SW=1080,PADD=32,CW=(SW-2*PADD)/5,CH=CW*1.08,SH=Math.round(CH*5+2*PADD);
+const drawSheet=p=>{const v=$('#cv');v.width=SW;v.height=SH;paintBoard(v.getContext('2d'),PADD,PADD,CW,CH,p)};
+const drawGrid=()=>{drawSheet();$('#grid').innerHTML=S.g.map((g,i)=>`<button data-i="${i}" aria-label="${esc((g.t||t('empty'))+(g.d?', '+t('done'):''))}"><span class="w${g.t?i==MID?' mid':'':' no'}">${g.t?esc(g.t):'+'}</span></button>`).join('');$('#stat').textContent=t('stat')(S.name,got(),won().length)};
+const drawGoals=()=>{$('#goals ol').innerHTML=S.g.map((g,i)=>i==MID?'':`<li><img alt="" src="${sq(g,true,80,80).toDataURL()}"><input id="g${i}" data-g="${i}" maxlength="40" autocomplete="off" enterkeyhint="next" aria-label="${esc(t('goal'))} ${i+1}" placeholder="${esc(t('ex')+IDEAS[S.lang][i])}" value="${esc(g.t)}"></li>`).join('');count();$('#mix').hidden=got()>0};
+const count=()=>$('#make').textContent=t('make')(S.g.filter((q,i)=>q.t&&i!=MID).length);
+/* The opening picture: a tilted sheet running off the screen, the last square still wet under the brush */
+const hero=()=>{const v=$('#hero'),W=v.clientWidth,H=v.clientHeight,r=Math.min(2,devicePixelRatio||1);if(!W)return;v.width=W*r;v.height=H*r;const x=v.getContext('2d'),z=Math.max(W/4.3,H/3.1)*r,n=Math.ceil(W*r/z/2)+2;x.translate(v.width*.56,v.height*.56);x.rotate(-.3);x.globalCompositeOperation='multiply';
+  for(let j=-3;j<3;j++)for(let i=-n;i<n;i++){if(j<-1&&i>-1||j==-1&&i>0)continue;const c=(((i*3+j*5)%8)+8)%8;x.drawImage(wash(230,248,(i+20)*31+j+9,TH[S.th].c[c],near(c),true),i*z,j*z*1.05,z*1.05,z*1.1)}
+  const im=new Image,s=$('#brush').cloneNode(true);s.setAttribute('xmlns','http://www.w3.org/2000/svg');s.setAttribute('width',120);s.setAttribute('height',480);s.setAttribute('viewBox','0 -10 60 240');s.removeAttribute('style');s.querySelector('#tip').setAttribute('fill',TH[S.th].c[3]);
+  im.onload=()=>{x.globalCompositeOperation='source-over';x.translate(z*.6,-z*.45);x.rotate(.62);x.drawImage(im,-z*.33,-z*2.66,z*.66,z*2.66)};im.src='data:image/svg+xml,'+encodeURIComponent(s.outerHTML)};
+const draw=()=>{document.documentElement.lang=S.lang;for(const e of $$('[data-t]'))e.textContent=t(e.dataset.t);for(const e of $$('.lang'))e.textContent=t('lang');
+  for(const e of $$('.themes'))e.innerHTML=TH.map((q,i)=>`<button type="button" data-th="${i}" aria-label="${q.n}" aria-pressed="${i==S.th}">${[0,2,4,6].map(k=>`<i style="background:${q.c[k]}bb"></i>`).join('')}</button>`).join('');
+  for(const q of['#name','#name2'])if($(q)!=document.activeElement)$(q).value=S.name;
+  if(S.step=='start')hero();if(S.step=='goals')drawGoals();if(S.step=='board')drawGrid()};
+let rw;addEventListener('resize',()=>{if(S.step=='start'&&rw!=innerWidth){rw=innerWidth;hero()}});
+
+/* ---------- start + goals ---------- */
+const nameIn=e=>{S.name=e.target.value.trim();save();if(S.step=='board')$('#stat').textContent=t('stat')(S.name,got(),won().length)};
+$('#name').oninput=$('#name2').oninput=nameIn;
+$('#f').onsubmit=e=>{e.preventDefault();show('goals')};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.th){S.th=+b.dataset.th;save();draw()}
+  if(b.classList.contains('lang')){const from=S.lang,to=from=='ko'?'en':'ko';for(const g of S.g){const i=IDEAS[from].indexOf(g.t);if(i>=0)g.t=IDEAS[to][i]}S.lang=to;save();draw()}
+  if('x'in b.dataset)b.closest('dialog').close()});
+for(const d of $$('dialog'))d.addEventListener('click',e=>{if(e.target==d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
+
+$('#goals ol').oninput=e=>{const v=e.target.value;S.g[+e.target.dataset.g].t=v.trim()?v:'';save();count()};
+$('#goals ol').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing&&e.target.dataset.g){e.preventDefault();($('#g'+(+e.target.dataset.g+(e.target.dataset.g==MID-1?2:1)))||$('#make')).focus()}};
+
+$('#back').onclick=()=>show('start');
+$('#fill').onclick=()=>{const used=new Set(S.g.map(q=>q.t)),left=IDEAS[S.lang].filter(q=>!used.has(q));for(const g of S.g)if(!g.t)g.t=left.splice(Math.random()*left.length|0,1)[0];save();drawGoals()};
+$('#mix').onclick=()=>{const w=S.g.filter((q,i)=>i!=MID).map(q=>q.t);for(let i=23;i;i--){const j=Math.random()*(i+1)|0;[w[i],w[j]]=[w[j],w[i]]}w.splice(MID,0,'2027');S.g.forEach((g,i)=>g.t=w[i]);mixColours(S);save();drawGoals()};
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#make').onclick=()=>{navigator.storage?.persist?.().catch(()=>{});show('board');if(calm())return;const a=performance.now();const f=n=>{const p=Math.min(1,(n-a)/1900);if($('#card').open)return;drawSheet(p<1?Math.max(p,.001):0);p<1&&requestAnimationFrame(f)};requestAnimationFrame(f)};
+
+/* ---------- painting one square ---------- */
+let cur,before,wet,mask,hit,last,auto;
+const pc=$('#pc'),px=pc.getContext('2d'),PW=pc.width,PH=pc.height,br=$('#brush');
+const today=()=>{const d=new Date,z=n=>String(n).padStart(2,0);return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`};
+const drawPad=()=>{const g=S.g[cur];px.clearRect(0,0,PW,PH);if(g.d){px.drawImage(sq(g,true,PW,PH),0,0);return}
+  px.drawImage(sq(g,false,PW,PH),0,0);if(!wet)return;const v=document.createElement('canvas');v.width=PW;v.height=PH;const x=v.getContext('2d');x.drawImage(sq(g,true,PW,PH),0,0);x.globalCompositeOperation='destination-in';x.drawImage(mask,0,0);px.drawImage(v,0,0)};
+const fresh=()=>{wet=false;last=null;hit=new Set;mask=document.createElement('canvas');mask.width=PW;mask.height=PH};
+const brushAt=(x,y,tilt=14)=>{const k=pc.clientWidth/PW,b=br.clientWidth,h=br.clientHeight;br.style.transform=`translate(${x*k-b/2}px,${y*k-h+6}px) rotate(${tilt}deg)`};
+/* Each touch lays a dozen bristle lines, so the edges of a stroke stay dry and streaky */
+const stroke=(x,y)=>{const m=mask.getContext('2d'),B=PW*.3,a=last||[x-.1,y],len=Math.hypot(x-a[0],y-a[1]);m.lineCap='round';for(let n=0;n<13;n++){const o=(n/12-.5)*B,e=Math.abs(n-6)/6;m.globalAlpha=e>.8?.45:.95;m.lineWidth=B/9*(1+hash(n,1,cur));m.beginPath();m.moveTo(a[0]+o,a[1]+(hash(n,2,cur)-.5)*18);m.lineTo(x+o,y+(hash(n,2,cur)-.5)*18);m.stroke()}
+  for(let s=0;s<=len;s+=20){const u=len?s/len:0,cx=a[0]+(x-a[0])*u,cy=a[1]+(y-a[1])*u;for(let i=0;i<8;i++)for(let j=0;j<8;j++)if(Math.abs((i+.5)*PW/8-cx)<B*.5&&Math.abs((j+.5)*PH/8-cy)<B*.3)hit.add(i*8+j)}
+  last=[x,y];wet=true;drawPad();brushAt(x,y)};
+const finish=()=>{const g=S.g[cur],i=cur;if(g.d)return;g.d=today();save();try{navigator.vibrate?.(20)}catch{}
+  const from=document.createElement('canvas');from.width=PW;from.height=PH;from.getContext('2d').drawImage(pc,0,0);const a=performance.now();
+  const f=n=>{if(cur!=i||!$('#card').open)return;const p=calm()?1:Math.min(1,(n-a)/450);drawPad();if(p<1){px.globalAlpha=1-p;px.drawImage(from,0,0);px.globalAlpha=1;requestAnimationFrame(f)}};f(a);
+  $('#date').value=g.d;drawCard()};
+const drawCard=()=>{const g=S.g[cur];$('#pw').textContent=g.t;drawPad();const can=g.t&&!g.d;$('#press').hidden=$('#hint').hidden=!can;br.style.display=can?'':'none';$('#doneP').hidden=$('#undo').hidden=!g.d;$('#when').textContent=g.d?g.d.replaceAll('-','.'):'';
+  $('#tip').setAttribute('fill',TH[S.th].c[g.c]);$('#pans').innerHTML=TH[S.th].c.map((c,i)=>`<button data-c="${i}" style="background:${c}" aria-label="${esc(t('theme'))} ${i+1}" aria-pressed="${i==g.c}"></button>`).join('')};
+const edit=on=>{$('#editP').hidden=!on;$('#editB').hidden=on};
+$('#grid').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;if(b.dataset.i==MID){const g=S.g[MID];g.c=(g.c+1)%8;g.k=rnd();save();drawGrid();$(`#grid [data-i="${MID}"]`).focus({preventScroll:true});return}cur=+b.dataset.i;const g=S.g[cur];before=won().length;fresh();if(!g.d)g.k=rnd();$('#memo').value=g.m;$('#date').value=g.d;$('#goal').value=g.t;drawCard();edit(!g.t);$('#card').showModal();$('#card').scrollTop=0;brushAt(PW*.84,PH*.3,18)};
+const pos=e=>{const r=pc.getBoundingClientRect();return[(e.clientX-r.left)/r.width*PW,(e.clientY-r.top)/r.height*PH]};
+let down;pc.onpointerdown=e=>{if(auto||S.g[cur].d||!S.g[cur].t)return;down=1;try{pc.setPointerCapture(e.pointerId)}catch{}last=null;stroke(...pos(e))};
+pc.onpointermove=e=>{if(!down||S.g[cur].d)return;stroke(...pos(e))};
+pc.onpointerup=pc.onpointercancel=()=>{if(!down)return;down=0;if(hit.size>=40)finish()};
+$('#press').onclick=()=>{if(auto)return;const i=cur;if(calm()){finish();return}auto=1;last=null;const a=performance.now(),f=n=>{if(!$('#card').open||cur!=i||S.g[i].d){auto=0;return}const p=Math.min(1,(n-a)/1700),r=p*3.999,c=Math.floor(r),u=r-c,y=c%2?1-u:u;stroke(PW*(.17+.22*c+.1*Math.max(0,u-.85)),PH*(.1+.8*y));if(p<1)requestAnimationFrame(f);else{auto=0;finish()}};requestAnimationFrame(f)};
+$('#pans').onclick=e=>{const b=e.target.closest('[data-c]');if(!b||auto)return;S.g[cur].c=+b.dataset.c;save();drawCard()};
+$('#editB').onclick=()=>{edit(true);$('#goal').focus()};
+$('#goal').oninput=e=>{const v=e.target.value;S.g[cur].t=v.trim()?v:'';save();drawCard()};
+$('#memo').oninput=e=>{S.g[cur].m=e.target.value;save()};
+$('#date').onchange=e=>{if(e.target.value){S.g[cur].d=e.target.value;save();drawCard()}else e.target.value=S.g[cur].d};
+$('#undo').onclick=()=>{S.g[cur].d='';S.g[cur].k=rnd();fresh();save();before=won().length;drawCard();brushAt(PW*.84,PH*.3,18)};
+$('#card').onclose=()=>{down=0;save();drawGrid();const n=won().length;if(got()==24&&before<12)party('24 / 24');else if(n>before)party('Bingo!');before=n;$(`#grid [data-i="${cur}"]`)?.focus({preventScroll:true})};
+
+/* ---------- 9:16 story image ---------- */
+let url;const wrap=(x,s,w,max)=>{const out=[];let l='';for(const q of s.split(/(\s+)/)){if(x.measureText(l+q).width<=w){l+=q;continue}if(l.trim()){out.push(l.trim());l=''}for(const k of q.trim()){if(x.measureText(l+k).width>w){out.push(l);l=''}l+=k}}if(l.trim())out.push(l.trim());if(out.length>max){out.length=max;let z=out[max-1];while(z&&x.measureText(z+'…').width>w)z=z.slice(0,-1);out[max-1]=z+'…'}return out};
+const shoot=async()=>{const W=1080,H=1920,F="'Gowun Batang',AppleMyungjo,'Noto Serif KR',Georgia,serif",cw=184,ch=212,X=(W-5*cw)/2,Y=470,v=document.createElement('canvas');v.width=W;v.height=H;const x=v.getContext('2d');
+  x.fillStyle=PAPER;x.fillRect(0,0,W,H);x.fillStyle=INK;x.textAlign='center';x.textBaseline='middle';x.font='700 92px '+F;x.fillText('2027 bingo card',W/2,310,900);if(S.name){x.font='400 42px '+F;x.fillText(S.name,W/2,398,800)}
+  paintBoard(x,X,Y,cw,ch);x.fillStyle=INK;
+  S.g.forEach((g,i)=>{if(!g.t||$('#hide').checked&&i!=MID)return;x.font=`700 ${i==MID?54:28}px `+F;const q=wrap(x,g.t,cw-34,4);q.forEach((s,n)=>x.fillText(s,X+(i%5+.5)*cw,Y+((i/5|0)+.5)*ch+(n-(q.length-1)/2)*36))});
+  x.font='400 40px '+F;x.fillText(t('stat')('',got(),won().length),W/2,1615);
+  const bl=await new Promise(r=>v.toBlob(r,'image/png'));$('#shot').src=v.toDataURL();if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(bl);$('#dl').href=url;
+  const file=new File([bl],'2027-bingo-card.png',{type:'image/png'});let can=false;try{can=!framed&&navigator.canShare?.({files:[file]})}catch{}
+  $('#share').hidden=!can;$('#dl').hidden=framed;$('#share').onclick=()=>navigator.share({files:[file]}).catch(()=>{})};
+const framed=self!==top||!!self.claude;
+$('#story').onclick=async()=>{await shoot();$('#shotD').showModal()};
+$('#hide').onchange=shoot;
+
+/* ---------- settings + backup ---------- */
+const copy=async()=>{const l=location.href.split('#')[0]+'#b='+pack();try{await navigator.clipboard.writeText(l);toast(t('copied'))}catch{toast(t('noCopy'))}};
+$('#menuB').onclick=()=>{$('#reset').textContent=t('reset');sure=0;$('#menu').showModal()};
+$('#all').onclick=()=>{$('#menu').close();show('goals')};
+$('#bk').onclick=$('#inappCopy').onclick=copy;
+let sure=0;$('#reset').onclick=()=>{if(!sure){sure=1;$('#reset').textContent=t('resetSure');return}const l=S.lang;S=blank();S.lang=l;$('#menu').close();show('start')};
+const ask=v=>{$('#code').value=v;look();$('#imp').showModal()};
+const look=()=>{const v=$('#code').value,o=v&&unpack(v);$('#impMsg').textContent=!v?'':o?t('found')(o.name,o.g.filter((q,i)=>q.d&&i!=MID).length):t('bad');return o};
+$('#code').oninput=look;$('#ld').onclick=()=>{$('#menu').close();ask('')};$('#load').onclick=()=>ask('');
+$('#impF').onsubmit=e=>{e.preventDefault();const o=look();if(!o){$('#impMsg').textContent=t('bad');return}S=o;$('#imp').close();show('board')};
+const fromHash=()=>{if(!location.hash.startsWith('#b='))return;const h=location.hash;try{history.replaceState(null,'',location.pathname+location.search)}catch{}ask(h)};
+addEventListener('hashchange',fromHash);
+$('#inapp').hidden=!/Instagram|FBAN|FBAV|KAKAOTALK|Line\/|NAVER|TikTok|musical_ly/i.test(navigator.userAgent);
+
+let boot=S.step;show(boot);fromHash();
+document.fonts.load("700 40px 'Gowun Batang'",'2027 bingo 가나다').catch(()=>{});
+}
+</script>
+</body>
+</html>

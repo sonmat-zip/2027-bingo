@@ -30,6 +30,7 @@ input:focus-visible{outline:0;border-bottom-width:3px}
 .btn{display:grid;place-items:center;min-height:52px;padding:0 16px;border:1.5px solid var(--ink);border-radius:10px 13px 9px 14px;background:none;font-weight:700;color:inherit;text-decoration:none}
 .go{background:var(--ink);color:#fff}
 .txt{min-height:44px;padding:0 4px;border:0;background:none;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.by{text-align:center;font-size:14px}.by a{display:inline-block;padding:10px 12px;color:inherit;text-underline-offset:4px}
 .row{display:flex;gap:10px}.row>*{flex:1}
 .top{display:flex;justify-content:space-between;align-items:center}
 label{display:grid;gap:2px;font-weight:700}label input{font-weight:400}
@@ -60,6 +61,7 @@ label{display:grid;gap:2px;font-weight:700}label input{font-weight:400}
     <button class="btn go" data-t="next"></button>
     <button class="txt" type="button" id="load" data-t="haveBackup"></button>
   </form>
+  <p class="by"><a href="https://www.instagram.com/sonmat.zip/" target="_blank" rel="noopener">@sonmat.zip</a></p>
 </main>
 
 <style>
@@ -105,6 +107,7 @@ label{display:grid;gap:2px;font-weight:700}label input{font-weight:400}
   <div id="sheet"><canvas id="cv" aria-hidden="true"></canvas><div id="grid"></div></div>
   <div class="row"><button class="btn go" id="story" data-t="story"></button><button class="btn" id="menuB" data-t="menu"></button></div>
   <p class="note" data-t="local"></p>
+  <p class="by"><a href="https://www.instagram.com/sonmat.zip/" target="_blank" rel="noopener">@sonmat.zip</a></p>
 </main>
 <div id="party" hidden aria-hidden="true"></div>
 
@@ -337,7 +340,7 @@ const shoot=async()=>{const W=1080,H=1920,F="'Gowun Batang',AppleMyungjo,'Noto S
   x.fillStyle=PAPER;x.fillRect(0,0,W,H);x.fillStyle=INK;x.textAlign='center';x.textBaseline='middle';x.font='700 92px '+F;x.fillText('2027 bingo card',W/2,310,900);if(S.name){x.font='400 42px '+F;x.fillText(S.name,W/2,398,800)}
   paintBoard(x,X,Y,cw,ch);x.fillStyle=INK;
   S.g.forEach((g,i)=>{if(!g.t||$('#hide').checked&&i!=MID)return;x.font=`700 ${i==MID?54:28}px `+F;const q=wrap(x,g.t,cw-34,4);q.forEach((s,n)=>x.fillText(s,X+(i%5+.5)*cw,Y+((i/5|0)+.5)*ch+(n-(q.length-1)/2)*36))});
-  x.font='400 40px '+F;x.fillText(t('stat')('',got(),won().length),W/2,1615);
+  x.font='400 40px '+F;x.fillText(t('stat')('',got(),won().length),W/2,1606);x.font='700 36px '+F;x.fillText('@sonmat.zip',W/2,1672);
   const bl=await new Promise(r=>v.toBlob(r,'image/png'));$('#shot').src=v.toDataURL();if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(bl);$('#dl').href=url;
   const file=new File([bl],'2027-bingo-card.png',{type:'image/png'});let can=false;try{can=!framed&&navigator.canShare?.({files:[file]})}catch{}
   $('#share').hidden=!can;$('#dl').hidden=framed;$('#share').onclick=()=>navigator.share({files:[file]}).catch(()=>{})};
